@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Матери! 💐</title>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Comfortaa', cursive;
+    background: linear-gradient(135deg, #2b1a3d 0%, #4a2545 35%, #7a4a52 70%, #c98a5e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Падающие сердечки и блёстки */
+  .float {
+    position: fixed;
+    bottom: -40px;
+    animation: rise linear infinite;
+    pointer-events: none;
+    z-index: 1;
+    user-select: none;
+  }
+  @keyframes rise {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  h1 {
+    font-family: 'Marck Script', cursive;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    background: linear-gradient(90deg, #ffd98a, #ff9ec4, #ffd98a);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+    text-align: center;
+    margin-bottom: 8px;
+    z-index: 2;
+  }
+  @keyframes shine { to { background-position: 200%; } }
+
+  .subtitle {
+    color: #ffe9c9;
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    z-index: 2;
+  }
+
+  /* Рамочка для открытки */
+  .frame {
+    position: relative;
+    padding: 14px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #f7d78a, #b8860b, #f7d78a);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 40px rgba(255,200,120,.35);
+    z-index: 2;
+    animation: floaty 5s ease-in-out infinite;
+  }
+  @keyframes floaty {
+    0%,100% { transform: translateY(0) rotate(-0.5deg); }
+    50%     { transform: translateY(-12px) rotate(0.5deg); }
+  }
+  .frame::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 14px;
+    pointer-events: none;
+  }
+
+  .frame img {
+    display: block;
+    max-width: min(90vw, 520px);
+    border-radius: 12px;
+    transition: transform .4s ease;
+  }
+  .frame:hover img { transform: scale(1.02); }
+
+  .caption {
+    margin-top: 28px;
+    max-width: 560px;
+    text-align: center;
+    color: #fff3e0;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    z-index: 2;
+    background: rgba(0,0,0,.25);
+    padding: 18px 24px;
+    border-radius: 16px;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,215,138,.3);
+  }
+  .caption b { color: #ffd98a; }
+
+  footer {
+    margin-top: 24px;
+    color: rgba(255,255,255,.55);
+    font-size: 0.8rem;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+
+  <h1>С Днём Матери!</h1>
+  <div class="subtitle">✦ с любовью и благодарностью ✦</div>
+
+  <div class="frame">
+    <img src="anim.png" alt="Аниме-открытка с Днём Матери">
+  </div>
+
+  <div class="caption">
+    Дорогая мамочка! 💖 Пусть этот светящийся шарик исполнит все твои мечты.
+    Спасибо за твоё тепло, нежность и бесконечную любовь.
+    <b>Ты — моё солнышко!</b> 🌸
+  </div>
+
+  <footer>Сделано с любовью ✨</footer>
+
+<script>
+  // Генерируем летающие сердечки и звёздочки
+  const symbols = ['💖','🌸','✨','💛','🩷','⭐','🌷'];
+  for (let i = 0; i < 22; i++) {
+    const s = document.createElement('span');
+    s.className = 'float';
+    s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = (14 + Math.random() * 26) + 'px';
+    s.style.animationDuration = (7 + Math.random() * 9) + 's';
+    s.style.animationDelay = (Math.random() * 8) + 's';
+    document.body.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
